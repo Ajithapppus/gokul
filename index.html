@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G O K U L</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f3;--card:#fff;--ink:#0a0a0a;--mid:#6b6b6b;--line:#e2e2e0;--soft:#ececea}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,.logo{font-family:"Bricolage Grotesque",Manrope,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:rgba(244,244,243,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;font-size:19px;letter-spacing:.38em}
+nav{display:flex;gap:26px;font-size:14px;color:var(--mid)}
+nav a{transition:color .2s}nav a:hover{color:var(--ink)}
+.hero{max-width:1120px;margin:auto;padding:110px 24px 90px}
+.hero h1{font-size:clamp(42px,8vw,96px);line-height:1;letter-spacing:-.035em;font-weight:700;max-width:12ch;
+ background:linear-gradient(90deg,var(--ink) 50%,#c4c4c1 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 2.4s .2s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes sweep{to{background-position:0 0}}
+.hero p{margin-top:28px;max-width:46ch;color:var(--mid);font-size:17px}
+.grid{max-width:1120px;margin:auto;padding:0 24px 110px;display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}nav{gap:16px}.logo{letter-spacing:.28em}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;animation:in .6s both;transition:box-shadow .3s,transform .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.25)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.cmp{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--soft);cursor:ew-resize;touch-action:none;user-select:none;--p:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .b{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35)}
+.cmp i::after{content:"↔";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.tag{position:absolute;top:12px;padding:3px 11px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:11px}
+.empty{aspect-ratio:4/5;border-radius:16px;background:var(--soft);display:grid;place-items:center;color:var(--mid);font-size:14px}
+textarea,input{font:inherit;color:inherit}
+.card textarea{display:block;width:100%;margin-top:14px;padding:12px 14px;border:0;border-radius:12px;background:var(--bg);resize:none;font-size:13.5px;line-height:1.6;color:#333;outline:0}
+.btn{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:600 14px Manrope,sans-serif;cursor:pointer;transition:background .2s,transform .15s}
+.btn:hover{background:#3a3a3a}.btn:active{transform:scale(.98)}
+.btn.sm{display:inline-block;width:auto;margin:0;padding:8px 18px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--soft)}
+.btn.del{background:transparent;color:#b3261e;border:1px solid #e8b8b4}.btn.del:hover{background:#fbeceb}
+footer{border-top:1px solid var(--line);padding:48px 24px;text-align:center;color:var(--mid);font-size:14px}
+.setup,.login{min-height:100vh;display:grid;place-content:center;gap:14px;padding:24px;text-align:center}
+.login form{display:grid;gap:12px;width:min(360px,86vw);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
+.in{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.err{color:#b3261e;font-size:13px}
+.adm{max-width:960px;margin:auto;padding:36px 24px 80px;display:grid;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.pv{aspect-ratio:16/10;border-radius:12px;background:var(--soft);overflow:hidden;margin:6px 0}
+.pv img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:var(--mid);font-size:13px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1{background-position:0 0}}
+body{padding-bottom:76px}
+.demo{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;padding:6px 8px 6px 16px;border-radius:99px;background:#0a0a0a;color:#fff;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100vw - 24px)}
+.demo button{border:0;border-radius:99px;padding:7px 14px;background:#2a2a2a;color:#fff;font:600 12.5px Manrope,sans-serif;cursor:pointer}
+.demo button:hover{background:#444}
+.demo span{color:#bbb;margin-right:4px}
+.nm{display:flex;align-items:center;gap:10px;margin:4px 4px 12px;font:600 16px "Bricolage Grotesque",Manrope,sans-serif}.nm span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}
+h3{font:600 17px "Bricolage Grotesque",Manrope,sans-serif}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const ADMIN_DOMAIN = "@gokul.admin", PASS_SUFFIX = "@gokul-admin"; /* username Gokul is stored in Supabase Auth as gokul@gokul.admin */
+
+
+const GH_REPO = "Ajithapppus/gokul", GH_BRANCH = "main";
+const NAMES = ["Moody Olive Travel", "Warm Foggy Mountain Ride", "Dreamy Golden Forest", "Cool Misty Valley", "Mint Mist Mountain"];
+function store() {
+  const KEY = "gokul-data";
+  const db = { settings: [{ id: 1, brand: "G O K U L", headline: "Discover the Art of Transformation", description: "Explore creative before-and-after transformations and discover the prompts behind every visual." }], transformations: NAMES.map((n, i) => ({ id: "s" + (i + 1), name: n, before_url: null, after_url: null, prompt: "", display_order: i })), admins: [{ user_id: "admin" }] };
+  const keep = d => { if (d.settings) db.settings = d.settings; (d.transformations || []).forEach(x => { const r = db.transformations.find(y => y.id === x.id); if (r) Object.assign(r, x, { name: r.name }); }); };
+  const ready = (async () => {
+    try { const l = localStorage.getItem(KEY); if (l) return keep(JSON.parse(l)); } catch {}
+    try { const r = await fetch("data.json?v=" + Date.now(), { cache: "no-store" }); if (r.ok) keep(await r.json()); } catch {}
+  })();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ settings: db.settings, transformations: db.transformations })); } catch { alert("Browser storage is full. Use fewer or smaller images."); } };
+  const shrink = file => new Promise((ok, no) => {
+    const img = new Image();
+    img.onload = () => { const k = Math.min(1, 1000 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k;
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", .82)); };
+    img.onerror = () => no(new Error("This file could not be read as an image."));
+    img.src = URL.createObjectURL(file);
+  });
+  const files = {};
+  const from = t => {
+    let op = "select", patch = null, f = [], one = false, ord = null, lim = null;
+    const b = {
+      select() { return b; }, eq(k, v) { f.push([k, v]); return b; }, order(k) { ord = k; return b; },
+      limit(n) { lim = n; return b; }, single() { one = true; return b; }, maybeSingle() { one = true; return b; },
+      update(p) { op = "update"; patch = p; return b; }, insert(r) { op = "insert"; patch = r; return b; }, delete() { op = "delete"; return b; },
+      then(res) { ready.then(() => {
+        const all = db[t]; let m = all.filter(r => f.every(([k, v]) => r[k] === v));
+        if (op === "update") m.forEach(r => Object.assign(r, patch));
+        else if (op === "insert") {
+          if (all.length >= 5) return res({ error: { message: "Maximum 5 transformations" } });
+          all.push({ id: "t" + Math.random().toString(36).slice(2), before_url: null, after_url: null, prompt: "", ...patch });
+        } else if (op === "delete") db[t] = all.filter(r => !m.includes(r));
+        else { if (ord) m = [...m].sort((a, c) => a[ord] - c[ord]); if (lim) m = m.slice(0, lim); return res({ data: one ? (m[0] || null) : m }); }
+        save(); res({ data: null, error: null });
+      }); }
+    };
+    return b;
+  };
+  return {
+    from,
+    export: () => JSON.stringify({ settings: db.settings, transformations: db.transformations }, null, 1),
+    auth: {
+      getUser: async () => ({ data: { user: sessionStorage.getItem("gokul-admin") ? { id: "admin" } : null } }),
+      signOut: async () => sessionStorage.removeItem("gokul-admin"),
+      signInWithPassword: async ({ email, password }) => {
+        const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email + ":" + password));
+        const x = [...new Uint8Array(d)].map(n => n.toString(16).padStart(2, "0")).join("");
+        if (x !== "645609a0e2d0da714d041f4784f8c4a1c9132c7a28592029e94ff4bd458caa69") return { error: { message: "bad" } };
+        sessionStorage.setItem("gokul-admin", "1"); return { error: null };
+      }
+    },
+    storage: { from: () => ({
+      upload: async (p, file) => { files[p] = await shrink(file); return { error: null }; },
+      getPublicUrl: p => ({ data: { publicUrl: files[p] } })
+    }) }
+  };
+}
+
+const $ = s => document.querySelector(s), app = $("#app");
+const esc = s => (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const configured = true;
+const sb = store();
+let S = {}, items = [], dirtyS = {}, draft = {};
+
+async function loadData() {
+  const a = await sb.from("settings").select("*").eq("id", 1).single();
+  S = Object.assign(a.data || {}, dirtyS);
+  const b = await sb.from("transformations").select("*").order("display_order").limit(5);
+  items = (b.data || []).map(x => (draft[x.id] !== undefined ? { ...x, prompt: draft[x.id] } : x));
+}
+function setup() {
+  app.innerHTML = '<main class="setup"><h1 class="logo">G O K U L</h1><p class="muted">Add your Supabase URL and anon key at the top of the script in this file, then reload.</p></main>';
+}
+
+/* ---------- Public site ---------- */
+async function pub() {
+  if (!configured) return setup();
+  await loadData();
+  const brand = esc(S.brand || "G O K U L");
+  app.innerHTML = `
+  <header><div class="bar"><a class="logo" href="#home">${brand}</a>
+    <nav><a href="#home">Home</a><a href="#transformations">Transformations</a><a href="#about">About</a><a href="#admin">Admin</a></nav></div></header>
+  <section class="hero" id="home">
+    <h1>${esc(S.headline || "Discover the Art of Transformation")}</h1>
+    <p>${esc(S.description || "Explore creative before-and-after transformations and discover the prompts behind every visual.")}</p>
+  </section>
+  <section class="grid" id="transformations">
+    ${items.map((it, i) => `
+    <article class="card" style="animation-delay:${i * 90}ms">
+      <h3 class="nm"><span>${i + 1}</span>${esc(it.name)}</h3>
+      ${it.before_url && it.after_url
+        ? `<div class="cmp" role="slider" tabindex="0" aria-label="Before and after comparison ${i + 1}" aria-valuemin="0" aria-valuemax="100">
+            <img src="${esc(it.after_url)}" alt="After"><img class="b" src="${esc(it.before_url)}" alt="Before">
+            <span class="tag" style="left:12px">Before</span><span class="tag" style="right:12px">After</span><i></i></div>`
+        : '<div class="empty">Images coming soon</div>'}
+      <textarea readonly rows="5" aria-label="Prompt ${i + 1}">${esc(it.prompt)}</textarea>
+      <button class="btn copy" data-i="${i}">Copy Prompt</button>
+    </article>`).join("") || '<p class="muted" style="grid-column:1/-1;text-align:center">Nothing here yet.</p>'}
+  </section>
+  <footer id="about">${brand} is a library of before-and-after image transformations, each with the prompt behind it.</footer>`;
+  document.querySelectorAll(".cmp").forEach(slider);
+}
+function slider(el) {
+  const set = p => { p = Math.max(0, Math.min(100, p)); el.style.setProperty("--p", p + "%"); el.setAttribute("aria-valuenow", Math.round(p)); };
+  const at = e => { const r = el.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  el.onpointerdown = e => { el.setPointerCapture(e.pointerId); at(e); };
+  el.onpointermove = e => { if (e.buttons) at(e); };
+  el.onkeydown = e => { const v = +el.getAttribute("aria-valuenow"); if (e.key === "ArrowLeft") set(v - 5); if (e.key === "ArrowRight") set(v + 5); };
+  set(50);
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = items[+b.dataset.i].prompt || "";
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  b.textContent = "Copied!"; setTimeout(() => (b.textContent = "Copy Prompt"), 1800);
+});
+
+/* ---------- Admin (open this file with #admin at the end of the address) ---------- */
+async function admin() {
+  if (!configured) return setup();
+  const { data: { user } } = await sb.auth.getUser();
+  let ok = false;
+  if (user) {
+    const r = await sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+    ok = !!r.data; if (!ok) await sb.auth.signOut();
+  }
+  if (!ok) return login(user ? "This account is not an admin." : "");
+  await loadData(); dash("");
+}
+function login(err) {
+  app.innerHTML = `<main class="login"><form id="lf"><h1 class="logo">G O K U L</h1><p class="muted">Admin sign in</p>
+    <input class="in" name="username" type="text" placeholder="Username" required autocomplete="username">
+    <input class="in" name="password" type="password" placeholder="Password" required autocomplete="current-password">
+    <button class="btn" style="margin:0">Sign in</button><p class="err">${esc(err)}</p></form></main>`;
+  $("#lf").onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const { error } = await sb.auth.signInWithPassword({ email: f.get("username").trim().toLowerCase() + ADMIN_DOMAIN, password: f.get("password") + PASS_SUFFIX });
+    error ? login("Wrong username or password.") : admin();
+  };
+}
+function dash(msg) {
+  const T = () => sb.from("transformations");
+  app.innerHTML = `<main class="adm">
+    <div class="top"><h1 class="logo">Admin</h1><div class="row" style="align-items:center"><span class="muted">${esc(msg)}</span>
+      <button class="btn sm" id="dl">Download data.json</button><a class="btn sm ghost" href="#home" id="view">View site</a><button class="btn sm ghost" id="out">Sign out</button></div></div>
+    <section class="panel"><h2>Publish to all visitors</h2>
+      <p class="muted">Your changes are saved in this browser. Click Publish to put them on the live site for everyone. You need a GitHub token once (see the steps I gave you); it stays in this browser only.</p>
+      <input class="in" id="gtok" type="password" placeholder="GitHub token" autocomplete="off" value="${esc(localStorage.getItem("gokul-gh") || "")}">
+      <div><button class="btn sm" id="pub">Publish</button></div></section>
+    <section class="panel"><h2>Website content</h2>
+      <input class="in" data-s="brand" placeholder="Brand name" value="${esc(S.brand)}">
+      <input class="in" data-s="headline" placeholder="Homepage headline" value="${esc(S.headline)}">
+      <textarea class="in" data-s="description" rows="2" placeholder="Homepage description">${esc(S.description)}</textarea>
+      <div><button class="btn sm" id="ss">Save content</button></div></section>
+    <div class="top"><h2>Your 5 transformations</h2></div>
+    ${items.map((it, i) => `<section class="panel" data-id="${it.id}"><h3>${i + 1}. ${esc(it.name)}</h3><div class="two">
+      ${["before_url", "after_url"].map(k => `<label class="muted">${k === "before_url" ? "Before image" : "After image"}
+        <div class="pv">${it[k] ? `<img src="${esc(it[k])}" alt="">` : ""}</div><input type="file" accept="image/*" data-up="${k}"></label>`).join("")}</div>
+      <textarea class="in" data-p rows="4" placeholder="Prompt">${esc(it.prompt)}</textarea>
+      <div class="row"><button class="btn sm" data-a="save">Save</button>
+        <button class="btn sm del" data-a="clear">Clear</button></div></section>`).join("")}
+  </main>`;
+  const run = async (fn, ok = "Saved.") => { try { await fn(); await loadData(); dash(ok); } catch (e) { dash(e.message); } };
+  const ck = r => { if (r.error) throw r.error; };
+  $("#view").onclick = () => setTimeout(route, 0);
+  $("#pub").onclick = async () => {
+    const tok = $("#gtok").value.trim(); if (!tok) return dash("Paste your GitHub token first.");
+    localStorage.setItem("gokul-gh", tok); $("#pub").textContent = "Publishing...";
+    const url = `https://api.github.com/repos/${GH_REPO}/contents/data.json`, h = { Authorization: "Bearer " + tok };
+    try {
+      let sha; const g = await fetch(url + "?ref=" + GH_BRANCH + "&t=" + Date.now(), { headers: { ...h, Accept: "application/vnd.github.object+json" } });
+      if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw new Error(g.status === 401 ? "GitHub rejected the token. Create a new one." : "GitHub error " + g.status);
+      const p = await fetch(url, { method: "PUT", headers: { ...h, Accept: "application/vnd.github+json" }, body: JSON.stringify({ message: "Update gokul content", content: btoa(unescape(encodeURIComponent(sb.export()))), branch: GH_BRANCH, ...(sha ? { sha } : {}) }) });
+      if (!p.ok) throw new Error(p.status === 403 || p.status === 404 ? "This token cannot write to " + GH_REPO + ". Give it Contents: Read and write on that repository." : "GitHub error " + p.status);
+      dash("Published. It will be live for everyone in 1 to 2 minutes.");
+    } catch (e) { dash(e.message); }
+  };
+  $("#dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([sb.export()], { type: "application/json" })); a.download = "data.json"; a.click(); };
+  $("#out").onclick = async () => { await sb.auth.signOut(); admin(); };
+  document.querySelectorAll("[data-s]").forEach(el => (el.oninput = () => (dirtyS[el.dataset.s] = el.value)));
+  $("#ss").onclick = () => run(async () => { ck(await sb.from("settings").update({ brand: S.brand, headline: S.headline, description: S.description }).eq("id", 1)); dirtyS = {}; });
+  document.querySelectorAll("[data-p]").forEach(el => (el.oninput = () => (draft[el.closest("[data-id]").dataset.id] = el.value)));
+  document.querySelectorAll("[data-up]").forEach(el => (el.onchange = () => {
+    const f = el.files[0], id = el.closest("[data-id]").dataset.id; if (!f) return;
+    run(async () => {
+      const path = crypto.randomUUID() + "-" + f.name.replace(/[^\w.]/g, "_");
+      ck(await sb.storage.from("images").upload(path, f));
+      ck(await T().update({ [el.dataset.up]: sb.storage.from("images").getPublicUrl(path).data.publicUrl }).eq("id", id));
+    }, "Image updated.");
+  }));
+  document.querySelectorAll("[data-a]").forEach(btn => (btn.onclick = () => {
+    const id = btn.closest("[data-id]").dataset.id, i = items.findIndex(x => x.id === id), a = btn.dataset.a;
+    if (a === "save") run(async () => { ck(await T().update({ prompt: draft[id] !== undefined ? draft[id] : items[i].prompt }).eq("id", id)); delete draft[id]; });
+    if (a === "clear" && confirm("Clear the images and prompt for this one?")) run(async () => { ck(await T().update({ before_url: null, after_url: null, prompt: "" }).eq("id", id)); delete draft[id]; }, "Cleared.");
+  }));
+}
+
+function route() { location.hash === "#admin" ? admin() : pub(); }
+let wasAdmin = location.hash === "#admin";
+addEventListener("hashchange", () => { const now = location.hash === "#admin"; if (now !== wasAdmin) { wasAdmin = now; route(); } });
+route();
+</script>
+</body>
+</html>
